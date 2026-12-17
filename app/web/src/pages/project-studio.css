@@ -1,0 +1,69 @@
+@layer pages {
+  .project-entry {
+    min-block-size: var(--s-8); padding: var(--s-3) var(--s-4);
+    color: inherit; text-decoration: none; justify-content: space-between;
+  }
+  .archive-go {
+    flex: none; width: 36px; height: 36px; border-radius: var(--r-pill);
+    display: inline-grid; place-items: center; background: var(--tonal-bg); color: var(--tonal-ink);
+    transition: background-color var(--motion-base) var(--ease-standard), color var(--motion-base) var(--ease-standard);
+  }
+  @media (hover: hover) { .archive-card:hover .archive-go { background: var(--action); color: var(--action-ink); } }
+  .project-studio { width: min(100%, var(--container-narrow)); margin-inline: auto; }
+  .project-studio-body { display: grid; gap: var(--s-4); min-width: 0; }
+  .project-studio .page-head h1, .project-studio :is(p, strong, small), .project-modal :is(p, li, strong), .project-draft summary { overflow-wrap: anywhere; }
+  .project-studio .workspace-breadcrumb { margin-bottom: var(--s-2); }
+  .project-studio-body h2 small {
+    margin-inline-start: var(--s-2); padding: 2px var(--s-3); border-radius: var(--r-pill);
+    background: var(--tonal-bg); color: var(--tonal-ink);
+    font-size: var(--text-xs); font-weight: var(--weight-semibold);
+  }
+  .project-studio :is(textarea, input, select), .project-modal input { font: inherit; font-size: var(--text-base); }
+  .project-studio :is(.card, .field, .input) { min-width: 0; max-width: 100%; }
+  .project-draft { background: var(--surface); border-radius: var(--r-3); padding: var(--s-2) var(--s-4); }
+  .project-draft textarea { width: 100%; resize: vertical; min-block-size: 5rem; }
+  .project-studio :is(.row, footer), .project-modal footer { flex-wrap: wrap; }
+  .project-modal .btn { min-block-size: var(--control-lg); max-width: 100%; }
+  .project-modal fieldset { margin: var(--s-2) 0 0; border: 0; padding: var(--s-4); border-radius: var(--r-3); background: var(--surface); }
+  .project-modal fieldset legend { float: left; width: 100%; font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--action); padding: 0; margin-bottom: var(--s-3); }
+  .brand-fieldset-body { clear: both; }
+  .project-draft label.field { margin: 0; }
+  .project-draft summary { cursor: pointer; padding: var(--s-2) 0; }
+  .production-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: var(--s-3); background: var(--surface); border-radius: var(--r-3); padding: var(--s-3) var(--s-4);
+  }
+  .production-row > div { flex: 1 1 160px; min-width: 0; display: grid; gap: var(--s-1); }
+  .production-row small { display: block; font-size: var(--text-xs); color: var(--ink-2); }
+
+  .project-head-actions { gap: var(--s-2); }
+  .project-head-actions .btn { min-block-size: var(--control-lg); }
+  .project-files { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-hairline); }
+  .project-files li {
+    display: flex; align-items: center; gap: var(--s-3); min-width: 0;
+    padding: var(--s-2) var(--s-3); background: var(--surface); border-radius: var(--r-xs);
+  }
+  .project-files li:first-child { border-top-left-radius: var(--r-3); border-top-right-radius: var(--r-3); }
+  .project-files li:last-child { border-bottom-left-radius: var(--r-3); border-bottom-right-radius: var(--r-3); }
+  .project-file-thumb {
+    flex: none; display: grid; place-items: center; width: var(--s-7); height: var(--s-7);
+    border-radius: var(--r-2); overflow: hidden; background: var(--tonal-bg); color: var(--tonal-ink);
+  }
+  .project-file-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .project-file-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: var(--s-hairline); }
+  .project-file-copy strong { font-weight: var(--weight-semibold); font-size: var(--text-md); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .project-file-copy small { color: var(--ink-2); font-size: var(--text-xs); }
+  .project-files .text-link { flex: none; min-block-size: var(--control-md); display: inline-flex; align-items: center; font-size: var(--text-sm); }
+  .project-preview-media {
+    display: block; width: 100%; max-height: 62dvh;
+    object-fit: contain; border-radius: var(--r-3); background: var(--surface-2);
+  }
+
+  @media (max-width: 550px) {
+    .projects-dashboard .collection-head { flex-wrap: wrap; }
+    .projects-dashboard .collection-head .collection-search { display: flex; flex: 1 0 100%; min-width: 0; width: 100%; }
+    .projects-dashboard .collection-head .collection-search input { width: 100%; min-width: 0; min-block-size: var(--control-lg); font-size: var(--text-base); }
+    .project-studio-body { gap: var(--s-3); }
+    .project-studio .page-head > div { min-width: 0; }
+  }
+}

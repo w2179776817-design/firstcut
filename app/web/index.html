@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Firstcut</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcf8ff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131218" />
+    <script>
+      // Apply the saved color theme before the first paint, so a chosen dark scheme never flashes light.
+      // Mirrors applyTheme() in src/theme.ts, which takes over once the app loads.
+      try {
+        var root = document.documentElement, seed = localStorage.getItem('studio.m3.seed'), scheme = localStorage.getItem('studio.m3.scheme')
+        if (seed === 'ocean' || seed === 'amber' || seed === 'emerald') root.dataset.seed = seed
+        if (scheme === 'light' || scheme === 'dark') root.dataset.scheme = scheme
+        if (scheme === 'dark' || (scheme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) root.dataset.dark = ''
+      } catch (e) { /* storage unavailable: the app applies the default theme */ }
+      // Inside the Android app the page runs edge to edge; the app reports how much room the system bars need.
+      try {
+        var area = window.StudioShell && window.StudioShell.safeArea && JSON.parse(window.StudioShell.safeArea())
+        if (area) {
+          for (var side of ['top', 'right', 'bottom', 'left']) document.documentElement.style.setProperty('--safe-' + side, (+area[side] || 0) + 'px')
+          if (area.keyboard) document.documentElement.dataset.keyboard = '1'
+        }
+      } catch (e) { /* browsers report safe areas through env() */ }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,290 @@
+@import './tokens.css';
+@import './home/ocean.css';
+@import './home/mobile.css';
+
+@font-face { font-family: Geist; src: url('/fonts/geist-variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('/fonts/geist-mono-variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+@layer base {
+  ::selection { background: var(--selection-bg); color: var(--accent-soft-ink); }
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    /* Paint the whole canvas, including overscroll and any area outside the page, in the theme's background. */
+    background: var(--bg);
+    scroll-padding-bottom: calc(var(--studio-bar-height) + var(--studio-bar-offset) + var(--s-4));
+  }
+  /* In the edge-to-edge Android app, scrolled content passes behind a strip in the page colour, never under the clock. */
+  body::before {
+    content: ''; position: fixed; inset: 0 0 auto; z-index: 40; height: var(--safe-top);
+    background: var(--bg); pointer-events: none;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  #root { min-height: 100svh; isolation: isolate; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button, summary, select, a { touch-action: manipulation; }
+  button, summary { cursor: pointer; }
+  button { border: 0; background: transparent; }
+  button:disabled { cursor: default; opacity: .44; }
+  a { color: var(--action); text-underline-offset: .25em; overflow-wrap: anywhere; }
+  code { overflow-wrap: anywhere; }
+  h1, h2, h3, p, figure, dl, dd { margin: 0; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.24; }
+  p, li { text-wrap: pretty; }
+  h1 { font-size: var(--text-xl); font-weight: var(--weight-emphasized); letter-spacing: -.02em; }
+  h2 { font-size: var(--text-lg); font-weight: var(--weight-semibold); letter-spacing: -.012em; }
+  h3 { font-size: var(--text-base); font-weight: var(--weight-semibold); }
+  img, video { max-inline-size: 100%; block-size: auto; display: block; }
+  :focus-visible { outline: 2.5px solid var(--action); outline-offset: 2px; }
+  main:focus:not(:focus-visible), main[tabindex]:focus, :is(h1, h2, article)[tabindex]:focus { outline: none; }
+
+  @supports not selector(:popover-open) {
+    [popover]:not(.\:popover-open) { display: none; }
+  }
+}
+
+@layer components {
+  .sr-only, .skip-link:not(:focus) {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; border: 0;
+  }
+  .skip-link:focus {
+    position: fixed; z-index: 100; top: var(--s-3); left: var(--s-3);
+    background: var(--accent-soft); color: var(--accent-soft-ink); padding: var(--s-3) var(--s-4);
+    border-radius: var(--r-pill); font-weight: var(--weight-semibold); box-shadow: var(--shadow-2);
+  }
+
+  /* M3 Expressive Geometric Emblems, Loader & Wavy Progress */
+  .m3-shape-emblem {
+    position: relative; display: inline-grid; place-items: center; flex: none;
+    width: var(--control-lg); height: var(--control-lg); color: var(--accent-soft);
+  }
+  .m3-shape-emblem.is-secondary { color: var(--tonal-bg); }
+  .m3-shape-emblem.is-tertiary { color: var(--tertiary-bg); }
+  .m3-shape-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .m3-shape-fg { position: relative; z-index: 1; display: grid; place-items: center; color: var(--accent-soft-ink); }
+  .m3-shape-emblem.is-secondary .m3-shape-fg { color: var(--tonal-ink); }
+  .m3-shape-emblem.is-tertiary .m3-shape-fg { color: var(--tertiary-ink); }
+
+  .m3-loader {
+    display: inline-grid; place-items: center; flex: none;
+    border-radius: var(--r-pill); background: var(--accent-soft); color: var(--action); padding: var(--s-1);
+  }
+  .m3-loader-svg { width: 78%; height: 78%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .m3-loader-svg { animation: m3-loader-turn var(--dur-loop-slow) linear infinite, m3-loader-breathe calc(var(--dur-loop-slow) * 2) var(--ease-standard) infinite alternate; }
+  }
+  @keyframes m3-loader-turn { to { rotate: 360deg; } }
+  @keyframes m3-loader-breathe { from { scale: .9; } to { scale: 1; } }
+
+  .wordmark {
+    display: inline-flex; align-items: center; gap: var(--s-2);
+    font-size: var(--text-lg); letter-spacing: -.03em; font-weight: var(--weight-emphasized);
+  }
+  .wordmark b { font-weight: var(--weight-emphasized); }
+  .wordmark span { font-weight: var(--weight-medium); color: var(--ink-2); font-size: var(--text-xs); }
+  .row { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+
+  /* Status Badges & Dots */
+  .status-dot { width: 8px; height: 8px; flex: none; border-radius: var(--r-pill); background: var(--ink-2); }
+  .status-dot.is-ok, .status-dot.online { background: var(--ok); }
+  .status-dot.is-warn { background: var(--warn); }
+  .status-dot.is-bad { background: var(--bad); }
+
+  .status-badge, .badge {
+    display: inline-flex; align-items: center; gap: var(--s-1);
+    padding: var(--s-1) var(--s-3); border-radius: var(--r-1);
+    font-size: var(--text-xs); font-weight: var(--weight-semibold); line-height: 1.35;
+    white-space: nowrap; background: var(--tonal-bg); color: var(--tonal-ink);
+    transition: background-color var(--motion-base) var(--ease-standard), color var(--motion-base) var(--ease-standard);
+  }
+  .status-dot-mark { width: 6px; height: 6px; flex: none; border-radius: var(--r-pill); background: currentColor; }
+  .status-badge.is-ok, .badge.ok { background: var(--ok-wash); color: var(--ok); }
+  .status-badge.is-warn, .badge.warn { background: var(--warn-wash); color: var(--warn); }
+  .status-badge.is-bad, .badge.bad { background: var(--bad-wash); color: var(--bad); }
+
+  /* Core Layout & Tonal Surfaces */
+  .page { position: relative; width: min(var(--container-wide), calc(100% - var(--s-6))); margin: var(--s-6) auto var(--s-8); }
+  .route-loading {
+    display: flex; align-items: center; justify-content: center; gap: var(--s-3);
+    min-height: 45svh; color: var(--ink-2); font-size: var(--text-md); font-weight: var(--weight-medium);
+  }
+  .interior, .stack { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+  .interior { gap: var(--s-5); }
+  .note, .feedback { color: var(--ink-2); font-size: var(--text-md); line-height: 1.6; }
+  .feedback:empty { display: none; }
+  .card { border-radius: var(--r-xl); background: var(--surface-raised); padding: var(--s-5); }
+
+  /* M3 Expressive Buttons */
+  .btn, .text-link {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+    min-block-size: var(--control-md); font-size: var(--text-md); font-weight: var(--weight-semibold); text-decoration: none;
+  }
+  .btn {
+    line-height: 1.3; padding: var(--s-2) var(--s-5);
+    border-radius: var(--r-pill); border: 0; background: var(--tonal-bg); color: var(--tonal-ink); text-align: center;
+  }
+  .btn.outline { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+  @media (hover: hover) { .btn:hover:not(:disabled) { background: color-mix(in oklab, var(--tonal-bg) 88%, var(--tonal-ink)); } }
+  @media (hover: hover) { .btn.outline:hover:not(:disabled) { background: color-mix(in oklab, var(--ink) 8%, transparent); border-color: var(--ink); } }
+  .btn.primary { background: var(--action); color: var(--action-ink); box-shadow: var(--shadow-1); }
+  @media (hover: hover) { .btn.primary:hover:not(:disabled) { background: var(--action-hover); box-shadow: var(--shadow-2); } }
+  .btn.small { min-block-size: var(--control-sm); padding: var(--s-1) var(--s-4); font-size: var(--text-sm); }
+  .text-link { color: var(--action); padding: var(--s-1) var(--s-2); border-radius: var(--r-pill); font-weight: var(--weight-semibold); }
+  @media (hover: hover) { .text-link:hover:not(:disabled) { background: color-mix(in oklab, var(--action) 10%, transparent); } }
+
+  .ui-icon-btn {
+    display: inline-grid; place-items: center; flex: none;
+    width: var(--control-md); height: var(--control-md); min-width: var(--control-md);
+    border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink);
+  }
+  @media (hover: hover) { .ui-icon-btn:hover:not(:disabled) { background: var(--tonal-bg); color: var(--tonal-ink); } }
+
+  /* Form Controls */
+  .grow { flex: 1 1 10rem; min-width: 0; }
+  .field { display: flex; flex-direction: column; gap: var(--s-2); font-size: var(--text-md); font-weight: var(--weight-medium); min-width: 0; }
+  .input {
+    width: 100%; min-width: 0; min-block-size: var(--control-lg);
+    border: 1.5px solid var(--line-strong); border-radius: var(--r-lg);
+    background: var(--surface); padding: var(--s-2) var(--s-4);
+    font-size: var(--text-base); font-weight: var(--weight-regular); color: var(--ink);
+    transition: border-color var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard);
+  }
+  textarea.input { resize: vertical; min-block-size: 6rem; line-height: 1.6; }
+  @media (hover: hover) { .input:hover:not(:disabled) { border-color: var(--ink); } }
+  .input:focus { border-color: var(--action); outline: none; box-shadow: inset 0 0 0 1px var(--action); }
+  input[type=checkbox], input[type=radio], progress { accent-color: var(--action); }
+
+  .error {
+    color: var(--bad); background: var(--bad-wash);
+    padding: var(--s-3) var(--s-4); border-radius: var(--r-3);
+    overflow-wrap: anywhere; font-size: var(--text-md); font-weight: var(--weight-medium); white-space: pre-wrap;
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3);
+  }
+
+  /* Disclosures */
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details > summary { display: flex; align-items: center; gap: var(--s-2); color: var(--ink); min-block-size: var(--control-lg); font-weight: var(--weight-semibold); }
+  details > summary::before {
+    content: ''; flex: none; width: 7px; height: 7px; margin-inline: 2px;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; opacity: .65; rotate: -45deg;
+  }
+  details[open] > summary::before { rotate: 45deg; translate: 0 -2px; }
+  details:is(.sheet, .chat-project-info) > summary::before { content: none; }
+  details::details-content { interpolate-size: allow-keywords; overflow: clip; overflow-clip-margin: 8px; contain: layout; }
+  details:not([open])::details-content { block-size: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    details > summary::before { transition: rotate var(--motion-base) var(--ease-standard), translate var(--motion-base) var(--ease-standard); }
+    details::details-content { transition-property: block-size, content-visibility; transition-duration: var(--motion-base); transition-timing-function: var(--ease-standard); transition-behavior: allow-discrete; }
+  }
+
+  /* Route Error */
+  .route-error .card { max-width: 34rem; margin-inline: auto; }
+
+  @media (max-width: 759px) {
+    .page { width: calc(100% - var(--s-5)); margin: var(--s-4) auto max(var(--s-7), var(--safe-bottom)); }
+    .interior { gap: var(--s-4); }
+    .card { padding: var(--s-4); border-radius: var(--r-3); }
+  }
+
+  /* Interaction feedback: colours settle in --motion-fast. A press lands in --motion-instant and
+     releases in --motion-base, so taps feel immediate and nothing wobbles. */
+  :where(button, .btn, .pill-action, .round-control, .archive-card, .studio-tabs a, .sea-icon) {
+    transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard), opacity var(--motion-fast) var(--ease-standard);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(button, .btn, .pill-action, .round-control, .archive-card, .studio-tabs a, .sea-icon) {
+      transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard), opacity var(--motion-fast) var(--ease-standard), scale var(--motion-base) var(--ease-enter);
+    }
+    .route-loading { animation: loading-reveal var(--motion-slow) var(--ease-standard) var(--delay-reveal) both; }
+    @keyframes loading-reveal { from { opacity: 0; } }
+    :where(.btn, .pill-action, .revision-trigger, .confirm-dialog button, .revision-dialog footer button, .trial-primary, .trial-soft-btn, .trial-light-btn, .trial-plain-btn, .trial-chip):active:not(:disabled) { scale: .97; transition-duration: var(--motion-instant); }
+    :where(.round-control, .ui-icon-btn, .status-trigger, .glass-pills button, .studio-tools button, .trial-round, .sea-icon, .studio-tabs a):active:not(:disabled) { scale: .94; transition-duration: var(--motion-instant); }
+    .archive-card:active:not(:disabled) { scale: .99; transition-duration: var(--motion-instant); }
+  }
+
+  /* Dialogs and sheets: rise and fade in on --ease-enter, leave faster on --ease-exit.
+     Phone sheets slide up from the bottom edge (--enter-from); centred dialogs grow slightly from 97%. */
+  dialog {
+    opacity: 0; transition-property: opacity, display, overlay; transition-duration: var(--motion-exit); transition-timing-function: var(--ease-exit); transition-behavior: allow-discrete;
+  }
+  dialog[open] { opacity: 1; transition-duration: var(--motion-base); transition-timing-function: var(--ease-enter); }
+  @starting-style { dialog[open] { opacity: 0; } }
+  dialog::backdrop {
+    opacity: 0; transition-property: opacity, display, overlay; transition-duration: var(--motion-exit); transition-timing-function: var(--ease-exit); transition-behavior: allow-discrete;
+  }
+  dialog[open]::backdrop { opacity: 1; transition-duration: var(--motion-slow); transition-timing-function: var(--ease-standard); }
+  @starting-style { dialog[open]::backdrop { opacity: 0; } }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog { translate: var(--enter-from, 0 8px); scale: var(--enter-scale, .97); transition-property: opacity, translate, scale, display, overlay; }
+    dialog[open] { translate: 0 0; scale: 1; transition-duration: var(--motion-slow); }
+    @starting-style { dialog[open] { translate: var(--enter-from, 0 8px); scale: var(--enter-scale, .97); } }
+  }
+
+  /* Page changes: the outgoing page fades quickly, the incoming one settles from the side it comes from.
+     The ocean and the navigation stay put; the selected tab indicator glides to its new place. */
+  .sea-stage { view-transition-name: ocean; }
+  .work-header { view-transition-name: work-header; }
+  .studio-tabs { view-transition-name: studio-tabs; }
+  .studio-tabs a[aria-current=page] { view-transition-name: active-tab; }
+  ::view-transition-old(ocean) { display: none; }
+  ::view-transition-new(ocean) { animation: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-group(active-tab) { animation-duration: var(--motion-base); animation-timing-function: var(--ease-enter); }
+    ::view-transition-group(root) { animation-duration: var(--motion-base); animation-timing-function: var(--ease-enter); }
+    ::view-transition-old(root) { animation: vt-fade-out var(--motion-exit) var(--ease-exit) both; }
+    ::view-transition-new(root) { animation: vt-enter var(--motion-base) var(--ease-enter) both; }
+    :root[data-motion=forward]::view-transition-new(root) { animation-name: vt-from-right; }
+    :root[data-motion=back]::view-transition-new(root) { animation-name: vt-from-left; }
+    :root[data-motion=shallower]::view-transition-new(root) { animation-name: vt-settle; }
+    :root[data-motion=theme]::view-transition-old(root) { animation: vt-fade-out var(--motion-slow) var(--ease-standard) both; }
+    :root[data-motion=theme]::view-transition-new(root) { animation: none; }
+    @keyframes vt-fade-out { to { opacity: 0; } }
+    @keyframes vt-enter { from { opacity: 0; translate: 0 8px; } }
+    @keyframes vt-from-right { from { opacity: 0; translate: 12px 0; } }
+    @keyframes vt-from-left { from { opacity: 0; translate: -12px 0; } }
+    @keyframes vt-settle { from { opacity: 0; } }
+  }
+  ::view-transition { pointer-events: none; }
+
+  /* Popovers grow from the control that opened them. */
+  :is(.status-panel, .sea-pop)[popover] {
+    opacity: 0; transition-property: opacity, display, overlay; transition-duration: var(--motion-exit); transition-timing-function: var(--ease-exit); transition-behavior: allow-discrete;
+  }
+  :is(.status-panel, .sea-pop)[popover]:where(:popover-open, .\:popover-open) {
+    opacity: 1; transition-duration: var(--motion-base); transition-timing-function: var(--ease-enter);
+  }
+  @starting-style { :is(.status-panel, .sea-pop)[popover]:where(:popover-open, .\:popover-open) { opacity: 0; } }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.status-panel, .sea-pop)[popover] { scale: .96; translate: 0 -4px; transition-property: opacity, scale, translate, display, overlay; }
+    :is(.status-panel, .sea-pop)[popover]:where(:popover-open, .\:popover-open) { scale: 1; translate: 0 0; }
+    @starting-style { :is(.status-panel, .sea-pop)[popover]:where(:popover-open, .\:popover-open) { scale: .96; translate: 0 -4px; } }
+  }
+
+  /* Content that appears in place (notices, errors, counts) fades in rather than popping. */
+  @media (prefers-reduced-motion: no-preference) {
+    .appear { animation: appear var(--motion-base) var(--ease-enter) both; }
+    .appear-late { animation: appear var(--motion-base) var(--ease-enter) var(--delay-thinking) both; }
+    @keyframes appear { from { opacity: 0; translate: 0 4px; } }
+    .tick { display: inline-block; animation: tick var(--motion-base) var(--ease-enter) both; }
+    /* Messages that report a problem arrive the same way, wherever they are. */
+    :where(.error, .trial-error, .revision-error, .sea-notice, [role="alert"]) { animation: appear var(--motion-base) var(--ease-enter) both; }
+    @keyframes tick { from { opacity: 0; translate: 0 35%; } }
+  }
+
+  @media (forced-colors: active) {
+    .card, dialog.ui-sheet { border: 1px solid CanvasText; }
+    .btn { border: 1px solid ButtonText; }
+    .btn.primary { outline: 2px solid Highlight; outline-offset: -3px; }
+  }
+}

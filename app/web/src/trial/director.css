@@ -1,0 +1,260 @@
+@layer pages {
+  /* The small working line: fades in, and dissolves (blurs, spreads, fades) when the work is done. */
+  .director-activity {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    align-self: flex-start;
+    justify-self: start;
+    min-height: var(--s-6);
+    color: var(--ink-2);
+    animation: director-arrive var(--motion-slow) var(--ease-enter) both;
+  }
+  .director-activity[data-leaving] {
+    pointer-events: none;
+    animation: director-dissolve 420ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  .director-activity[data-leaving] .director-orbit {
+    transform: scale(1.7);
+    opacity: 0;
+    transition: transform 420ms var(--ease-standard), opacity 420ms var(--ease-standard);
+  }
+  @keyframes director-arrive {
+    from { opacity: 0; filter: blur(3px); }
+    to { opacity: 1; filter: blur(0); }
+  }
+  @keyframes director-dissolve {
+    from { opacity: 1; filter: blur(0); letter-spacing: normal; }
+    to { opacity: 0; filter: blur(7px); letter-spacing: .16em; }
+  }
+  @keyframes director-label-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .director-orbit {
+    position: relative;
+    flex: 0 0 23px;
+    height: 16px;
+    color: color-mix(in oklab, var(--swatch-amber) 78%, var(--tertiary-bg));
+  }
+  .director-orbit i {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    top: calc(50% - 2.5px);
+    left: calc(50% - 2.5px);
+    border-radius: var(--r-pill);
+    background: radial-gradient(circle at 34% 28%, color-mix(in oklab, currentColor 65%, var(--ink-invert)), currentColor 72%);
+    animation: director-orbit 2.8s linear infinite;
+  }
+  .director-orbit i:nth-child(2) { animation-delay: -.933s; }
+  .director-orbit i:nth-child(3) { animation-delay: -1.867s; }
+  .director-activity-copy { min-width: 0; }
+  .director-activity-copy small {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--ink-2);
+    animation: director-label-in var(--motion-slow) var(--ease-standard) both;
+  }
+  .director-activity-label {
+    display: inline-block;
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    animation: director-label-in var(--motion-slow) var(--ease-standard) both;
+  }
+  @supports (background-clip: text) {
+    .director-activity-label {
+      color: transparent;
+      background-image: linear-gradient(105deg,
+        var(--ink-2) 34%,
+        color-mix(in oklab, var(--ink-2) 67%, var(--surface)) 46%,
+        var(--ink-2) 58%);
+      background-size: 240% 100%;
+      background-clip: text;
+      animation: director-label-in var(--motion-slow) var(--ease-standard) both, director-sheen 3.8s ease-in-out infinite;
+    }
+  }
+  @keyframes director-orbit {
+    0%, 100% { transform: translate(-8px, -0.7px) scale(.86); opacity: .83; }
+    12.5% { transform: translate(-5.6px, -2.1px) scale(.72); opacity: .71; }
+    25% { transform: translate(0, -2.4px) scale(.67); opacity: .68; }
+    37.5% { transform: translate(5.6px, -1.6px) scale(.73); opacity: .72; }
+    50% { transform: translate(8px, .7px) scale(.89); opacity: .86; }
+    62.5% { transform: translate(5.6px, 2.1px) scale(1.08); opacity: .96; }
+    75% { transform: translate(0, 2.4px) scale(1.17); opacity: 1; }
+    87.5% { transform: translate(-5.6px, 1.6px) scale(1.06); opacity: .95; }
+  }
+  @keyframes director-sheen {
+    0%, 12% { background-position: 100% 50%; }
+    78%, 100% { background-position: 0 50%; }
+  }
+
+  .director-gallery {
+    --director-card-width: min(52vw, 208px, calc(230px * var(--director-frame-ratio)));
+    width: min(100%, calc(var(--director-card-width) + 36px));
+    justify-self: start;
+    align-self: flex-start;
+    max-width: 100%;
+    padding-block: var(--s-1);
+  }
+  .director-deck {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    margin: 0 0 var(--s-3);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: var(--r-lg);
+    width: min(var(--director-card-width), calc(100% - 36px));
+    aspect-ratio: var(--director-frame-ratio);
+    cursor: zoom-in;
+    touch-action: pan-y pinch-zoom;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .director-card {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    border: 1px solid color-mix(in oklab, var(--line) 65%, transparent);
+    background: var(--surface-2);
+    box-shadow: var(--shadow-1);
+    pointer-events: none;
+    transform-origin: 45% 75%;
+    transition: transform var(--motion-base) var(--ease-enter);
+  }
+  .director-card[hidden] { display: none; }
+  .director-card[data-depth="0"] { z-index: 3; }
+  .director-card[data-depth="1"] { transform: translate(7%, 2%) rotate(4deg) scale(.96); z-index: 2; }
+  .director-card[data-depth="2"] { transform: translate(13%, 4%) rotate(8deg) scale(.91); z-index: 1; }
+  .director-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .director-card img[data-failed] { visibility: hidden; }
+  .director-card-unavailable {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+  }
+  .director-gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    width: min(100%, calc(var(--director-card-width) + 28px));
+  }
+  .director-gallery-position {
+    font-size: var(--text-xs);
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .director-gallery-arrows { display: inline-flex; }
+  .director-gallery-arrows button {
+    display: inline-grid;
+    place-content: center;
+    width: var(--control-sm);
+    height: var(--control-sm);
+    border-radius: var(--r-pill);
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .director-gallery-arrows button:hover { background: var(--surface-2); }
+  }
+  .director-gallery-retry { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+  .director-gallery-retry small { color: var(--ink-2); }
+  .director-viewer {
+    width: min(calc(100% - var(--s-6)), 860px);
+  }
+  .director-viewer-stage {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: var(--r-2);
+    min-height: 7rem;
+    background: var(--media-stage);
+    color: var(--ink-invert);
+    touch-action: pan-y pinch-zoom;
+  }
+  .director-viewer-stage img {
+    display: block;
+    width: 100%;
+    height: min(65vh, 680px);
+    height: min(65dvh, 680px);
+    object-fit: contain;
+    user-select: none;
+  }
+  .director-viewer .director-gallery-controls { width: 100%; }
+  @media (max-width: 600px) {
+    .director-viewer { width: 100%; }
+    .director-gallery-arrows button { width: 44px; height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .director-orbit i { animation: none; transform: translateX(-7px); }
+    .director-orbit i:nth-child(2) { transform: translate(0, -1px) scale(.8); }
+    .director-orbit i:nth-child(3) { transform: translateX(7px); }
+    .director-activity-label { animation: none; color: var(--ink-2); background: none; }
+    .director-activity, .director-activity[data-leaving] { animation: none; }
+    .director-activity[data-leaving] { opacity: 0; }
+    .director-card { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .director-activity-label { animation: none; color: CanvasText; background: none; }
+    .director-orbit i { background: CanvasText; }
+  }
+  .director-bible {
+    border: 1px solid color-mix(in oklab, var(--line) 75%, transparent);
+    border-radius: var(--r-2);
+    background: var(--surface-2);
+    padding: var(--s-3);
+    display: grid;
+    gap: var(--s-2);
+  }
+  .director-bible-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2);
+  }
+  .director-bible-tag {
+    font-size: var(--text-xs);
+    color: var(--ink-2);
+    padding: 2px var(--s-2);
+    border-radius: var(--r-pill);
+    background: var(--surface);
+  }
+  .director-bible-list {
+    margin: 0;
+    display: grid;
+    gap: var(--s-1);
+    font-size: var(--text-sm);
+  }
+  .director-bible-list > div {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: var(--s-2);
+    align-items: baseline;
+  }
+  .director-bible-list dt {
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+  }
+  .director-bible-list dd {
+    margin: 0;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,13 @@
+@media (pointer: coarse) {
+  .ocean-home .sea-icon,
+  .ocean-home .history-button,
+  .studio-history .studio-history-trigger,
+  .studio-history .history-close,
+  .studio-history .history-row,
+  .sea-setting-buttons button,
+  .sea-starter-chip { min-block-size: var(--control-lg); }
+  .ocean-home .sea-icon,
+  .studio-history .history-close { min-inline-size: var(--control-lg); }
+  .ocean-home .sea-search { min-block-size: 60px; padding-inline: var(--s-2); }
+  .ocean-home .sea-center { padding-inline: var(--safe-left) var(--safe-right); }
+}

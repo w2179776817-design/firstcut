@@ -1,0 +1,39 @@
+@layer pages {
+  .project-workspace .shot-description { min-block-size: 3rem; resize: vertical; }
+  .project-workspace .shot-title strong,
+  .project-workspace .chat-project-info > summary strong { min-width: 0; overflow-wrap: anywhere; }
+  .project-workspace .chat-project-info > summary strong { font-weight: inherit; }
+
+  @media (max-width: 759px) {
+    .project-workspace > *,
+    .project-workspace :is(.shot-body, .shot > .stack, .final > .stack, .concept) { min-width: 0; }
+    .project-workspace :is(.project-heading h1, .shot, .coverage-item, .concept) { overflow-wrap: anywhere; }
+    .project-workspace .workspace-breadcrumb { padding-inline-end: var(--s-7); }
+    .project-workspace .workspace-breadcrumb a { min-block-size: var(--control-sm); }
+    .project-workspace .project-delete { width: var(--control-lg); min-width: var(--control-lg); height: var(--control-lg); }
+    .project-workspace .project-spec { flex-wrap: wrap; }
+    .project-workspace .project-toolbar { display: flex; position: static; align-self: stretch; gap: var(--s-2); }
+    .project-workspace .studio-tools { position: static; max-width: 100%; }
+    .project-workspace .studio-tools button { min-block-size: var(--control-lg); padding-inline: var(--s-3); }
+    .project-workspace .project-toolbar .revision-trigger { min-block-size: var(--control-lg); padding-inline: var(--s-4); max-width: 100%; }
+    .project-workspace :is(.sheet, #studio-board, #studio-endcard, #studio-log) { scroll-margin-top: var(--s-3); }
+    .project-workspace .metric-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
+    .project-workspace .storyboard-shots .sheet > summary { grid-template-columns: 2rem 3.2rem minmax(0, 1fr) 1rem; gap: var(--s-2); min-block-size: var(--s-8); }
+    .project-workspace .storyboard-shots .shot-thumb { width: 3.2rem; height: 2.5rem; }
+    .project-workspace .storyboard-shots .shot-title { line-height: 1.45; }
+    .project-workspace :is(.draw-info, .review-actions, .final-caption-row, .keyframe-box) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+    .project-workspace .btn,
+    .project-workspace :is(.card, .shot-body) summary { min-block-size: var(--control-lg); }
+    .project-workspace .card > summary,
+    .project-workspace .shot-body details > summary { display: flex; align-items: center; }
+    .project-workspace :is(input.input, textarea.input) { font-size: var(--text-base); }
+    .project-workspace .duration-field { max-width: 7rem; }
+    .project-workspace :is(.shot-save, .shot-review-action, .final-caption-row) > button { width: 100%; }
+    .project-workspace .end-card .field-grid { grid-template-columns: minmax(0, 1fr); }
+    .project-workspace .end-card .check-line { min-block-size: var(--control-lg); }
+    .project-workspace .keyframe-box img { max-width: 100%; }
+    .project-workspace .shot-result-actions { flex-wrap: wrap; }
+    .project-workspace .shot-result-actions .btn { flex: 1 1 7rem; }
+    .project-workspace :is(.shot, .final) video { width: 100%; object-fit: contain; }
+  }
+}

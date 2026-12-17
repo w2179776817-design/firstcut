@@ -1,0 +1,19 @@
+{
+  "name": "Firstcut",
+  "short_name": "Firstcut",
+  "description": "说一句想法，做出短视频。",
+  "lang": "zh-CN",
+  "start_url": "/#/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf8ff",
+  "theme_color": "#fbf8ff",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

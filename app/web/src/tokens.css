@@ -1,0 +1,231 @@
+/* Firstcut — Material 3 Expressive Design System Tokens */
+@layer tokens, base, components, pages, overrides;
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* 01. Typography */
+    --font-sans: Geist, "Google Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.8125rem;
+    --text-md: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.5rem;
+    --text-2xl: 2rem;
+    --text-display: clamp(1.85rem, 1.2rem + 3.4vw, 3.25rem);
+
+    --weight-light: 350;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 620;
+    --weight-emphasized: 680;
+
+    /* 02. Spacing Scale */
+    --s-hairline: 2px;
+    --s-1: 4px;
+    --s-2: 8px;
+    --s-3: 12px;
+    --s-4: 16px;
+    --s-5: 24px;
+    --s-6: 32px;
+    --s-7: 48px;
+    --s-8: 64px;
+
+    /* 03. M3 Expressive Shapes */
+    --r-xs: 6px;
+    --r-1: 8px;
+    --r-2: 12px;
+    --r-lg: 16px;
+    --r-3: 20px;
+    --r-xl: 28px;
+    --r-pill: 9999px;
+    --r-bubble-user: 24px 24px 6px 24px;
+    --r-bubble-studio: 6px 24px 24px 24px;
+    --r-sheet-mobile: 28px 28px 0 0;
+
+    /* 04. Targets & Layout */
+    --control-sm: 36px;
+    --control-md: 40px;
+    --control-lg: 48px;
+    --studio-control-height: 48px;
+    --studio-bar-height: 64px;
+    --studio-bar-offset: max(12px, var(--safe-bottom));
+    --nav-rail-width: 88px;
+    --container-narrow: 800px;
+    --container-wide: 1180px;
+
+    /* Seed Swatches */
+    --swatch-cinema: #553ad2;
+    --swatch-ocean: #006678;
+    --swatch-amber: #8e4921;
+    --swatch-emerald: #1a6b50;
+
+    /* 05. Cinema Iris Light (Default) */
+    --bg: #fbf8ff;
+    --surface: #ffffff;
+    --surface-raised: #f5f2fb;
+    --surface-2: #efecf6;
+    --surface-3: #e9e6f0;
+    --surface-hover: #e3e0ea;
+    --ink: #1c1b22;
+    --ink-2: #484554;
+    --line: #cac4d6;
+    --line-strong: #787585;
+
+    --action: #553ad2;
+    --action-ink: #ffffff;
+    --action-hover: #4429bf;
+    --accent-soft: #e5deff;
+    --accent-soft-ink: #170065;
+    --tonal-bg: #e3dff9;
+    --tonal-ink: #1a1532;
+    --tertiary-bg: #ffd8e6;
+    --tertiary-ink: #39071d;
+    --selection-bg: var(--accent-soft);
+
+    --ok: #1b6b46;
+    --ok-wash: #daf5e6;
+    --warn: #835400;
+    --warn-wash: #ffeed2;
+    --bad: #b3261e;
+    --bad-wash: #f9dedc;
+
+    --ocean-ink: #3c365a;
+    --ocean-ripple: #6b6394;
+    --sea-glow: rgba(124, 102, 228, 0.16);
+    --glass: rgba(245, 242, 251, 0.82);
+    --glass-pop: rgba(251, 248, 255, 0.96);
+    --frost: 18px;
+    --overlay-scrim: rgba(18, 16, 26, 0.46);
+    --overlay-scrim-dark: rgba(10, 9, 14, 0.84);
+    --media-stage: #111015;
+    --media-chip-bg: rgba(22, 20, 30, 0.78);
+    --surface-dark: #191820;
+    --surface-dark-2: #282633;
+    --ink-invert: #ffffff;
+    --ink-invert-2: #cbc6d8;
+    --line-dark: rgba(255, 255, 255, 0.2);
+
+    --shadow-1: 0 1px 2px rgba(20, 17, 34, 0.06), 0 2px 8px rgba(20, 17, 34, 0.05);
+    --shadow-2: 0 8px 28px rgba(18, 15, 32, 0.16), 0 2px 6px rgba(18, 15, 32, 0.08);
+
+    /* 06. Motion — one language for the whole studio.
+       Calm and quick: things decelerate into place without overshoot; leaving is faster than arriving.
+       Press feedback lands in --motion-instant, colours and small state changes in --motion-fast,
+       standard enters and moves in --motion-base, large surfaces (sheets, pages) in --motion-slow. */
+    --motion-instant: 90ms;
+    --motion-fast: 150ms;
+    --motion-base: 240ms;
+    --motion-slow: 340ms;
+    --motion-exit: 180ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --dur-loop: 900ms;
+    --dur-loop-slow: 1400ms;
+    --delay-reveal: 250ms;
+    --delay-thinking: 160ms;
+    --ease-linear: linear;
+
+    /* 07. Safe areas: browsers report them through env(); the Android app sets these on <html> itself. */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+
+    accent-color: var(--action);
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  :root[data-scheme="light"] { color-scheme: light; }
+  :root[data-scheme="dark"] { color-scheme: dark; }
+
+  /* Seed Light Overrides */
+  :root[data-seed="ocean"] {
+    --bg: #f5fafc; --surface-raised: #eff5f7; --surface-2: #e9eff1; --surface-3: #e3e9ec; --surface-hover: #dee4e6;
+    --ink: #171c1e; --ink-2: #3f484b; --line: #bfc8cc; --line-strong: #70797c;
+    --action: #006678; --action-hover: #005160;
+    --accent-soft: #b6ebff; --accent-soft-ink: #001f26; --tonal-bg: #cee7ef; --tonal-ink: #061f25; --tertiary-bg: #ffdcc5; --tertiary-ink: #2e1500;
+    --ocean-ink: #174d5a; --ocean-ripple: #3b7684; --sea-glow: rgba(0, 140, 168, 0.15); --glass: rgba(239, 245, 247, 0.82); --glass-pop: rgba(245, 250, 252, 0.96);
+  }
+  :root[data-seed="amber"] {
+    --bg: #fff8f5; --surface-raised: #fff1eb; --surface-2: #fceae3; --surface-3: #f6e4dd; --surface-hover: #f0ded7;
+    --ink: #221a16; --ink-2: #52443c; --line: #d7c2b9; --line-strong: #85746b;
+    --action: #8e4921; --action-hover: #733916;
+    --accent-soft: #ffdbc9; --accent-soft-ink: #331200; --tonal-bg: #f7dfd2; --tonal-ink: #2b160b; --tertiary-bg: #d4e9ab; --tertiary-ink: #121f00;
+    --ocean-ink: #613a24; --ocean-ripple: #946347; --sea-glow: rgba(196, 108, 56, 0.15); --glass: rgba(255, 241, 235, 0.82); --glass-pop: rgba(255, 248, 245, 0.96);
+  }
+  :root[data-seed="emerald"] {
+    --bg: #f5fbf7; --surface-raised: #eff5f1; --surface-2: #e9efeb; --surface-3: #e3eae6; --surface-hover: #dee4e0;
+    --ink: #171d1a; --ink-2: #404944; --line: #bfc9c2; --line-strong: #707973;
+    --action: #1a6b50; --action-hover: #11553e;
+    --accent-soft: #a5f2d1; --accent-soft-ink: #002115; --tonal-bg: #cee9da; --tonal-ink: #092017; --tertiary-bg: #ffdcbd; --tertiary-ink: #2b1700;
+    --ocean-ink: #1e5240; --ocean-ripple: #447d69; --sea-glow: rgba(26, 135, 98, 0.14); --glass: rgba(239, 245, 241, 0.82); --glass-pop: rgba(245, 251, 247, 0.96);
+  }
+
+  /* Dark Mode (Zero-FOUC OS query + explicit/synced [data-dark]) */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-scheme="light"]) {
+      --bg: #131218; --surface: #0e0d13; --surface-raised: #1c1a22; --surface-2: #22202a; --surface-3: #2c2935; --surface-hover: #373442;
+      --ink: #e5e1ea; --ink-2: #cac4d6; --line: #484554; --line-strong: #938ea0;
+      --action: #c8bfff; --action-ink: #270095; --action-hover: #dcd5ff;
+      --accent-soft: #3e1eb9; --accent-soft-ink: #e5deff; --tonal-bg: #45405f; --tonal-ink: #e3dff9; --tertiary-bg: #6f334d; --tertiary-ink: #ffd8e6;
+      --ok: #7fdba9; --ok-wash: #0f3a25; --warn: #f8bd49; --warn-wash: #3d2800; --bad: #f2b8b5; --bad-wash: #491614;
+      --ocean-ink: #b9b1dd; --ocean-ripple: #8d84b8; --sea-glow: rgba(154, 134, 255, 0.14); --glass: rgba(28, 26, 35, 0.82); --glass-pop: rgba(34, 32, 42, 0.96); --overlay-scrim: rgba(6, 5, 10, 0.64);
+      --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.36), 0 4px 12px rgba(0, 0, 0, 0.24); --shadow-2: 0 12px 36px rgba(0, 0, 0, 0.52), 0 2px 8px rgba(0, 0, 0, 0.32);
+    }
+  }
+
+  :root[data-dark] {
+    --bg: #131218; --surface: #0e0d13; --surface-raised: #1c1a22; --surface-2: #22202a; --surface-3: #2c2935; --surface-hover: #373442;
+    --ink: #e5e1ea; --ink-2: #cac4d6; --line: #484554; --line-strong: #938ea0;
+    --action: #c8bfff; --action-ink: #270095; --action-hover: #dcd5ff;
+    --accent-soft: #3e1eb9; --accent-soft-ink: #e5deff; --tonal-bg: #45405f; --tonal-ink: #e3dff9; --tertiary-bg: #6f334d; --tertiary-ink: #ffd8e6;
+    --ok: #7fdba9; --ok-wash: #0f3a25; --warn: #f8bd49; --warn-wash: #3d2800; --bad: #f2b8b5; --bad-wash: #491614;
+    --ocean-ink: #b9b1dd; --ocean-ripple: #8d84b8; --sea-glow: rgba(154, 134, 255, 0.14); --glass: rgba(28, 26, 35, 0.82); --glass-pop: rgba(34, 32, 42, 0.96); --overlay-scrim: rgba(6, 5, 10, 0.64);
+    --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.36), 0 4px 12px rgba(0, 0, 0, 0.24); --shadow-2: 0 12px 36px rgba(0, 0, 0, 0.52), 0 2px 8px rgba(0, 0, 0, 0.32);
+  }
+  :root[data-dark][data-seed="ocean"] {
+    --bg: #0f1416; --surface: #0a0f11; --surface-raised: #171c1e; --surface-2: #1d2326; --surface-3: #262d30; --surface-hover: #31393c;
+    --action: #7cd2ea; --action-ink: #003540; --action-hover: #a1e0f2; --accent-soft: #004e5d; --accent-soft-ink: #b6ebff; --tonal-bg: #334a51; --tonal-ink: #cee7ef; --ocean-ink: #8cd0e3;
+    --ink: #dee3e6; --ink-2: #bfc8cc; --line: #3f484b; --line-strong: #899296;
+    --tertiary-bg: #6a3b14; --tertiary-ink: #ffdcc5; --ocean-ripple: #5d9aab; --sea-glow: rgba(124, 210, 234, 0.12);
+  }
+  :root[data-dark][data-seed="amber"] {
+    --bg: #19120e; --surface: #130d09; --surface-raised: #221a16; --surface-2: #29201b; --surface-3: #332924; --surface-hover: #3e332d;
+    --action: #ffb68f; --action-ink: #532200; --action-hover: #ffc9ad; --accent-soft: #71340c; --accent-soft-ink: #ffdbc9; --tonal-bg: #5c4133; --tonal-ink: #ffdbc9; --ocean-ink: #dfb39b;
+    --ink: #f0dfd8; --ink-2: #d7c2b9; --line: #52443c; --line-strong: #a08d85;
+    --tertiary-bg: #3b4c18; --tertiary-ink: #d4e9ab; --ocean-ripple: #b8866a; --sea-glow: rgba(255, 182, 143, 0.12);
+  }
+  :root[data-dark][data-seed="emerald"] {
+    --bg: #0f1512; --surface: #0a0f0d; --surface-raised: #171d1a; --surface-2: #1d2420; --surface-3: #262e2a; --surface-hover: #313a35;
+    --action: #8ad6b6; --action-ink: #003828; --action-hover: #a6e4c9; --accent-soft: #00513b; --accent-soft-ink: #a5f2d1; --tonal-bg: #354b41; --tonal-ink: #cee9da; --ocean-ink: #9ad4bc;
+    --ink: #dee4df; --ink-2: #bfc9c2; --line: #404944; --line-strong: #89938c;
+    --tertiary-bg: #643f1b; --tertiary-ink: #ffdcbd; --ocean-ripple: #5f9c84; --sea-glow: rgba(138, 214, 182, 0.12);
+  }
+
+  :root[data-frosted="strong"] { --frost: 26px; }
+
+  @media (pointer: coarse) {
+    :root {
+      --control-sm: 44px;
+      --control-md: 44px;
+      --control-lg: 48px;
+      --studio-control-height: 48px;
+      --studio-bar-height: 64px;
+      --studio-bar-offset: max(8px, var(--safe-bottom));
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    :root, :root[data-frosted="strong"] { --glass: var(--surface-raised); --glass-pop: var(--surface); --frost: 0px; --media-chip-bg: #191820; }
+  }
+
+  @media (prefers-contrast: more) {
+    :root { --line: var(--line-strong); }
+  }
+}

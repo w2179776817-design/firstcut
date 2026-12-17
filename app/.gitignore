@@ -1,0 +1,8 @@
+node_modules/
+data/
+web/dist/
+*.tmp
+.preview-data/
+*.pyc
+__pycache__/
+review/

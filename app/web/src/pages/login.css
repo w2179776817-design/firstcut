@@ -1,0 +1,10 @@
+@layer pages {
+  .login-spread { min-height: 100svh; display: grid; place-items: center; padding: var(--s-4); }
+  .login-form {
+    width: min(100%, 25.5rem); padding: var(--s-6);
+    border-radius: var(--r-xl); background: var(--surface-raised);
+    box-shadow: var(--shadow-2); border: 1px solid var(--line);
+  }
+  .login-crest { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-1); }
+  .login-sub { font-size: var(--text-md); color: var(--ink-2); margin-top: calc(-1 * var(--s-2)); }
+}

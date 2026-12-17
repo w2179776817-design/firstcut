@@ -1,0 +1,14 @@
+node_modules/
+app/node_modules/
+app/data/
+app/.preview-data/
+app/web/dist/
+.env
+.env.*
+!.env.example
+*.tmp
+*.pyc
+__pycache__/
+review/
+.DS_Store
+app/web/public/fonts/

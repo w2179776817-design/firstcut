@@ -1,0 +1,52 @@
+{
+  "name": "firstcut",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n server,web \"tsx watch server/src/index.ts\" \"vite --config web/vite.config.ts\"",
+    "build": "vite build --config web/vite.config.ts",
+    "start": "NODE_ENV=production tsx server/src/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p web/tsconfig.json",
+    "lint:css": "node scripts/check-tokens.mjs",
+    "lint:budget": "node scripts/check-budget.mjs",
+    "test:revisions": "node --import tsx --test test/revision-plan.test.ts test/revision-execution.test.mjs test/studio-upgrades.test.mjs",
+    "preview:offline": "sh scripts/preview-offline.sh",
+    "test:workflow": "node --import tsx --test test/workflow-*.test.mjs test/operator-privacy.test.mjs",
+    "test:trial": "node --import tsx --test --test-concurrency=2 test/trial-*.test.mjs",
+    "test:mobile": "python3 test/workflow-browser.py",
+    "predev": "node scripts/copy-fonts.mjs",
+    "prebuild": "node scripts/copy-fonts.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.9.0",
+    "@fastify/multipart": "^9.4.0",
+    "@fastify/static": "10.1.12",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@oddbird/popover-polyfill": "^0.7.3",
+    "@phosphor-icons/react": "^2.1.10",
+    "fastify": "^5.12.8",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "glassy-liquid": "^0.1.0",
+    "heic-convert": "^2.1.0",
+    "nanoid": "^6.0.2",
+    "openai": "^7.57.0",
+    "react-photo-album": "^3.6.2",
+    "sharp": "^0.35.5",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.0.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

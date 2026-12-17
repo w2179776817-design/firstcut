@@ -1,0 +1,82 @@
+@layer components {
+  .studio-tabs {
+    position: fixed; z-index: 10; left: 50%; bottom: var(--studio-bar-offset); transform: translateX(-50%);
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-1);
+    inline-size: max-content; max-inline-size: calc(100% - var(--s-4)); min-block-size: var(--studio-bar-height);
+    padding: var(--s-2); border-radius: var(--r-pill); pointer-events: auto;
+    background: var(--glass); box-shadow: var(--shadow-2);
+    border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(var(--frost)); backdrop-filter: blur(var(--frost));
+  }
+  .studio-tabs a {
+    flex: 1 1 auto; min-block-size: var(--studio-control-height); min-inline-size: var(--control-lg);
+    padding: 0 var(--s-4); display: flex; align-items: center; justify-content: center; gap: var(--s-2);
+    border-radius: var(--r-pill); color: var(--ink-2); text-decoration: none; white-space: nowrap;
+    font-size: var(--text-md); font-weight: var(--weight-medium);
+  }
+  .nav-icon-pill { display: inline-grid; place-items: center; flex: none; }
+  ::view-transition-old(active-tab), ::view-transition-new(active-tab) { height: 100%; width: 100%; object-fit: none; object-position: center; }
+  @media (hover: hover) { .studio-tabs a:hover:not([aria-current=page]) { background: var(--surface-hover); color: var(--ink); } }
+  .studio-tabs a[aria-current=page] {
+    background: var(--accent-soft); color: var(--accent-soft-ink);
+    font-weight: var(--weight-emphasized);
+  }
+  .studio-tabs a:focus-visible { outline: 2.5px solid var(--action); outline-offset: 2px; }
+
+  /* Expanded Desktop (>= 840px) inside Workspace: M3 Expressive Navigation Rail */
+  @media (min-width: 840px) {
+    .inner-workspace .studio-tabs {
+      inset: 0 auto 0 0; transform: none;
+      flex-direction: column; justify-content: center; gap: var(--s-3);
+      inline-size: var(--nav-rail-width); max-inline-size: var(--nav-rail-width);
+      padding: var(--s-5) var(--s-2); border-radius: 0;
+      background: var(--surface-raised); box-shadow: none;
+      border: 0; border-inline-end: 1px solid var(--line);
+      -webkit-backdrop-filter: none; backdrop-filter: none;
+    }
+    .inner-workspace .studio-tabs a {
+      flex: 0 0 auto; flex-direction: column; gap: var(--s-1);
+      inline-size: 100%; min-block-size: 56px; padding: var(--s-1) 0;
+      border-radius: var(--r-lg); font-size: var(--text-xs); background: transparent;
+    }
+    .inner-workspace .studio-tabs .nav-icon-pill {
+      width: 56px; height: 32px; border-radius: var(--r-pill);
+      transition: background-color var(--motion-base) var(--ease-standard), width var(--motion-base) var(--ease-enter);
+    }
+    @media (hover: hover) {
+      .inner-workspace .studio-tabs a:hover:not([aria-current=page]) { background: transparent; color: var(--ink); }
+      .inner-workspace .studio-tabs a:hover:not([aria-current=page]) .nav-icon-pill { background: var(--surface-hover); }
+    }
+    .inner-workspace .studio-tabs a[aria-current=page] {
+      background: var(--accent-soft); color: var(--accent-soft-ink); border-radius: var(--r-3);
+    }
+  }
+
+  @media (max-width: 839px) {
+    :root[data-keyboard="1"] .studio-tabs,
+    .studio-tabs[data-hidden="1"] {
+      opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, 150%);
+    }
+  }
+
+  /* Compact Mobile Flexible Navigation Bar */
+  @media (max-width: 759px) {
+    .studio-tabs {
+      width: min(100% - var(--s-4), 420px);
+      max-inline-size: calc(100% - var(--s-4) - var(--safe-left) - var(--safe-right));
+      padding: var(--s-1);
+    }
+    .studio-tabs a {
+      flex: 1 1 0; flex-direction: column; gap: var(--s-hairline); min-inline-size: 0;
+      padding: var(--s-1) var(--s-2); line-height: 1.15; font-size: var(--text-xs);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .studio-tabs { background: var(--surface-3); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  @media (forced-colors: active) {
+    .studio-tabs { background: Canvas; border: 1px solid CanvasText; }
+    .studio-tabs a[aria-current=page] { outline: 2px solid Highlight; outline-offset: -3px; }
+  }
+}
